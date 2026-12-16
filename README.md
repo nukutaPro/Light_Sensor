@@ -56,7 +56,7 @@ The PCB and enclosure design are documented. Hardware verification remains in pr
 
 ## Engineering Focus
 
-This project demonstrates system-level engineering across electronics, firmware interfaces, and mechanical design.
+This project focused on getting expirince working with zigbee programing and smart home applications.
 
 ## Author
 
