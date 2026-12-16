@@ -1,0 +1,16 @@
+segments 291  track arcs 0  length 354.6 mm  B.Cu 195.4  F.Cu 159.3
+vias 71  sizes {('0.45', '0.2'): 71}
+  ALS_INT      22.2 mm  vias  4  widths 0.2 mm: 22.2
+  ANT_IN        1.1 mm  vias  0  widths 0.2 mm: 1.1
+  BTN          28.1 mm  vias  4  widths 0.2 mm: 28.1
+  GND          33.0 mm  vias 36  widths 0.2 mm: 33.0
+  I2C_SCL      23.0 mm  vias  3  widths 0.2 mm: 23.0
+  I2C_SDA      17.4 mm  vias  2  widths 0.2 mm: 17.4
+  LED          30.6 mm  vias  4  widths 0.2 mm: 30.6
+  Net-(D1-A)    1.7 mm  vias  0  widths 0.2 mm: 1.7
+  RF_2G4IO      1.4 mm  vias  0  widths 0.2 mm: 1.4
+  SWCLK        33.9 mm  vias  4  widths 0.2 mm: 33.9
+  SWDIO        30.6 mm  vias  4  widths 0.2 mm: 30.6
+  SWO          52.6 mm  vias  2  widths 0.2 mm: 52.6
+  VBAT         53.0 mm  vias  4  widths 0.2 mm: 3.0, 0.3 mm: 50.0
+  nRESET       26.1 mm  vias  4  widths 0.2 mm: 26.1

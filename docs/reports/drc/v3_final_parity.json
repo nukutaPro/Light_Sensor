@@ -1,0 +1,692 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-10T09:33:21",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "key": "pth_inside_courtyard"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "key": "npth_inside_courtyard"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [
+        {
+            "description": "Missing symbol field 'Note' in footprint",
+            "items": [
+                {
+                    "description": "Footprint BT1",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 102.75
+                    },
+                    "uuid": "857cec37-f39d-5fdd-a16c-c8118544863d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'Note' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C1",
+                    "pos": {
+                        "x": 93.4,
+                        "y": 91.2
+                    },
+                    "uuid": "8b7d39f8-2257-5480-a2e8-6b011d8066af"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'Note' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C2",
+                    "pos": {
+                        "x": 96.9,
+                        "y": 91.2
+                    },
+                    "uuid": "aedb7b70-5509-56da-a288-57289be8b634"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'Note' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C3",
+                    "pos": {
+                        "x": 90.6,
+                        "y": 91.1
+                    },
+                    "uuid": "94211be4-b0d8-5bbc-97ce-72560b734959"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'Note' in footprint",
+            "items": [
+                {
+                    "description": "Footprint C4",
+                    "pos": {
+                        "x": 100.5,
+                        "y": 89.95
+                    },
+                    "uuid": "47505abf-0192-5998-bf18-98eed5c8a241"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Light emitting diode')",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 110.7,
+                        "y": 82.7
+                    },
+                    "uuid": "c5c103af-cf62-576d-b662-c0730725dd1b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Missing symbol field 'Note' in footprint",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 103.05,
+                        "y": 83.6
+                    },
+                    "uuid": "842429a3-0c5f-5253-b2fe-27f8e4a1f3ce"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (SWDIO) doesn't match net given by schematic (/SWDIO)",
+            "items": [
+                {
+                    "description": "Pad 2 [SWDIO] of J1 on F.Cu",
+                    "pos": {
+                        "x": 101.78,
+                        "y": 82.965
+                    },
+                    "uuid": "45d8e94f-155b-406c-98b5-a8dc2b802a24"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (nRESET) doesn't match net given by schematic (/nRESET)",
+            "items": [
+                {
+                    "description": "Pad 3 [nRESET] of J1 on F.Cu",
+                    "pos": {
+                        "x": 103.05,
+                        "y": 84.235
+                    },
+                    "uuid": "ffacf613-4810-41ca-a086-cb7e3056446a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (SWCLK) doesn't match net given by schematic (/SWCLK)",
+            "items": [
+                {
+                    "description": "Pad 4 [SWCLK] of J1 on F.Cu",
+                    "pos": {
+                        "x": 103.05,
+                        "y": 82.965
+                    },
+                    "uuid": "659e371b-5f69-4ef0-9f3c-600bba994579"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (SWO) doesn't match net given by schematic (/SWO)",
+            "items": [
+                {
+                    "description": "Pad 6 [SWO] of J1 on F.Cu",
+                    "pos": {
+                        "x": 104.32,
+                        "y": 82.965
+                    },
+                    "uuid": "c69e1cc9-e21f-419e-9c91-24726f9c6382"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R1",
+                    "pos": {
+                        "x": 103.6,
+                        "y": 88.5
+                    },
+                    "uuid": "5bffea09-cb33-581a-a0eb-f2650ee33190"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (I2C_SDA) doesn't match net given by schematic (/I2C_SDA)",
+            "items": [
+                {
+                    "description": "Pad 2 [I2C_SDA] of R1 on F.Cu",
+                    "pos": {
+                        "x": 104.11,
+                        "y": 88.5
+                    },
+                    "uuid": "54387c0a-bbd5-4e01-9942-ee37c0ff5e2c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R2",
+                    "pos": {
+                        "x": 103.6,
+                        "y": 86.3
+                    },
+                    "uuid": "8f1dc461-8ffe-5ac1-9617-41b0a314dacc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (I2C_SCL) doesn't match net given by schematic (/I2C_SCL)",
+            "items": [
+                {
+                    "description": "Pad 2 [I2C_SCL] of R2 on F.Cu",
+                    "pos": {
+                        "x": 104.11,
+                        "y": 86.3
+                    },
+                    "uuid": "c996e2d1-b29a-47bc-afea-9f0b8d97cd06"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R3",
+                    "pos": {
+                        "x": 103.6,
+                        "y": 87.4
+                    },
+                    "uuid": "b4b5d5b9-2e08-58c9-8346-88c308baf237"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (ALS_INT) doesn't match net given by schematic (/ALS_INT)",
+            "items": [
+                {
+                    "description": "Pad 2 [ALS_INT] of R3 on F.Cu",
+                    "pos": {
+                        "x": 104.11,
+                        "y": 87.4
+                    },
+                    "uuid": "8fdc8b4e-f701-44e0-8194-2a9b0a3af2b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Missing symbol field 'Note' in footprint",
+            "items": [
+                {
+                    "description": "Footprint R4",
+                    "pos": {
+                        "x": 92.0,
+                        "y": 82.05
+                    },
+                    "uuid": "1610af46-9a33-5596-a415-a757651711fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (ANT_IN) doesn't match net given by schematic (/ANT_IN)",
+            "items": [
+                {
+                    "description": "Pad 1 [ANT_IN] of R4 on F.Cu",
+                    "pos": {
+                        "x": 92.51,
+                        "y": 82.05
+                    },
+                    "uuid": "61728abd-a7ac-49ff-ac1a-fdfc8e3a5e56"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (RF_2G4IO) doesn't match net given by schematic (/RF_2G4IO)",
+            "items": [
+                {
+                    "description": "Pad 2 [RF_2G4IO] of R4 on F.Cu",
+                    "pos": {
+                        "x": 91.49,
+                        "y": 82.05
+                    },
+                    "uuid": "855619e5-f618-49dc-920a-da449331db71"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+            "items": [
+                {
+                    "description": "Footprint R5",
+                    "pos": {
+                        "x": 107.7,
+                        "y": 82.7
+                    },
+                    "uuid": "670a40a3-7567-5208-a098-ac99172210e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (LED) doesn't match net given by schematic (/LED)",
+            "items": [
+                {
+                    "description": "Pad 1 [LED] of R5 on F.Cu",
+                    "pos": {
+                        "x": 107.19,
+                        "y": 82.7
+                    },
+                    "uuid": "6d8d8f8e-ffc0-4043-a37a-f92035fad33d"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Push button switch, generic, two pins')",
+            "items": [
+                {
+                    "description": "Footprint SW1",
+                    "pos": {
+                        "x": 109.3,
+                        "y": 89.4
+                    },
+                    "uuid": "a80003e2-302d-5bbe-9db4-cda11165f401"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (BTN) doesn't match net given by schematic (/BTN)",
+            "items": [
+                {
+                    "description": "Pad 1 [BTN] of SW1 on F.Cu",
+                    "pos": {
+                        "x": 107.225,
+                        "y": 88.325
+                    },
+                    "uuid": "199f9178-ee67-4cf1-b5c6-397cc174c7af"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (BTN) doesn't match net given by schematic (/BTN)",
+            "items": [
+                {
+                    "description": "Pad 1 [BTN] of SW1 on F.Cu",
+                    "pos": {
+                        "x": 111.375,
+                        "y": 88.325
+                    },
+                    "uuid": "a66b7cba-ad38-4e84-8f20-8f4cfbb678d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Missing symbol field 'Note' in footprint",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 91.4,
+                        "y": 86.3
+                    },
+                    "uuid": "0ad3e2d8-a6d2-536e-b12c-2804158c9168"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (ANT_IN) doesn't match net given by schematic (/ANT_IN)",
+            "items": [
+                {
+                    "description": "Pad 5 [ANT_IN] of U1 on F.Cu",
+                    "pos": {
+                        "x": 92.15,
+                        "y": 83.085
+                    },
+                    "uuid": "698de128-7663-4447-9171-2611531aeb22"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (RF_2G4IO) doesn't match net given by schematic (/RF_2G4IO)",
+            "items": [
+                {
+                    "description": "Pad 6 [RF_2G4IO] of U1 on F.Cu",
+                    "pos": {
+                        "x": 91.65,
+                        "y": 83.085
+                    },
+                    "uuid": "914b3f55-bda1-4a15-b05b-fd57e0f6e4b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (ALS_INT) doesn't match net given by schematic (/ALS_INT)",
+            "items": [
+                {
+                    "description": "Pad 13 [ALS_INT] of U1 on F.Cu",
+                    "pos": {
+                        "x": 88.185,
+                        "y": 83.55
+                    },
+                    "uuid": "74df081e-f9c4-4cda-b974-a9a86e7b84b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (LED) doesn't match net given by schematic (/LED)",
+            "items": [
+                {
+                    "description": "Pad 14 [LED] of U1 on F.Cu",
+                    "pos": {
+                        "x": 88.185,
+                        "y": 84.05
+                    },
+                    "uuid": "f847d2bb-d0ca-4dcc-b275-8a08cbe72495"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (SWCLK) doesn't match net given by schematic (/SWCLK)",
+            "items": [
+                {
+                    "description": "Pad 16 [SWCLK] of U1 on F.Cu",
+                    "pos": {
+                        "x": 88.185,
+                        "y": 85.05
+                    },
+                    "uuid": "96d56c7b-e8c2-4cab-a1df-997682c62453"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (SWDIO) doesn't match net given by schematic (/SWDIO)",
+            "items": [
+                {
+                    "description": "Pad 17 [SWDIO] of U1 on F.Cu",
+                    "pos": {
+                        "x": 88.185,
+                        "y": 85.55
+                    },
+                    "uuid": "2bf65ac4-f5a2-4dd4-8729-f9e3f44fe36d"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (SWO) doesn't match net given by schematic (/SWO)",
+            "items": [
+                {
+                    "description": "Pad 18 [SWO] of U1 on F.Cu",
+                    "pos": {
+                        "x": 88.185,
+                        "y": 86.05
+                    },
+                    "uuid": "b32455fd-cfbe-434e-9b42-636841817bba"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (BTN) doesn't match net given by schematic (/BTN)",
+            "items": [
+                {
+                    "description": "Pad 20 [BTN] of U1 on F.Cu",
+                    "pos": {
+                        "x": 88.185,
+                        "y": 87.05
+                    },
+                    "uuid": "e4e03caf-49e5-47ef-8949-c6c70694d33f"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (I2C_SCL) doesn't match net given by schematic (/I2C_SCL)",
+            "items": [
+                {
+                    "description": "Pad 21 [I2C_SCL] of U1 on F.Cu",
+                    "pos": {
+                        "x": 88.185,
+                        "y": 87.55
+                    },
+                    "uuid": "fb4d03a5-6018-4d82-a1da-8fff0177b1d6"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (I2C_SDA) doesn't match net given by schematic (/I2C_SDA)",
+            "items": [
+                {
+                    "description": "Pad 22 [I2C_SDA] of U1 on F.Cu",
+                    "pos": {
+                        "x": 88.185,
+                        "y": 88.05
+                    },
+                    "uuid": "6d3bfdba-69e3-4e23-a6ec-0502e8a9b40e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (nRESET) doesn't match net given by schematic (/nRESET)",
+            "items": [
+                {
+                    "description": "Pad 47 [nRESET] of U1 on F.Cu",
+                    "pos": {
+                        "x": 94.615,
+                        "y": 84.05
+                    },
+                    "uuid": "57f893bd-3f10-4d70-92cc-10811fcfca2a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.ti.com/lit/ds/symlink/opt3004.pdf')",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 103.3,
+                        "y": 90.3
+                    },
+                    "uuid": "82f6775b-422a-5cc1-ad06-be87f424d3b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Pad net (I2C_SCL) doesn't match net given by schematic (/I2C_SCL)",
+            "items": [
+                {
+                    "description": "Pad 5 [I2C_SCL] of U2 on F.Cu",
+                    "pos": {
+                        "x": 104.16,
+                        "y": 91.05
+                    },
+                    "uuid": "3ccd467e-7440-4bb8-8ce5-fedd1dcbdb9b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (ALS_INT) doesn't match net given by schematic (/ALS_INT)",
+            "items": [
+                {
+                    "description": "Pad 7 [ALS_INT] of U2 on F.Cu",
+                    "pos": {
+                        "x": 104.16,
+                        "y": 90.05
+                    },
+                    "uuid": "88a93caf-5b9d-4ed1-b3cd-29fae0dd05c9"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad net (I2C_SDA) doesn't match net given by schematic (/I2C_SDA)",
+            "items": [
+                {
+                    "description": "Pad 8 [I2C_SDA] of U2 on F.Cu",
+                    "pos": {
+                        "x": 104.16,
+                        "y": 89.55
+                    },
+                    "uuid": "4d6cc3a5-7cba-4330-b3db-7a376f320481"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        }
+    ],
+    "source": "Light_Sensor_v3.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Footprint 'Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical' does not match copy in library 'Connector'",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 103.05,
+                        "y": 83.6
+                    },
+                    "uuid": "842429a3-0c5f-5253-b2fe-27f8e4a1f3ce"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'BatteryHolder_Keystone_3034_1x20mm' does not match copy in library 'Battery'",
+            "items": [
+                {
+                    "description": "Footprint BT1",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 102.75
+                    },
+                    "uuid": "857cec37-f39d-5fdd-a16c-c8118544863d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        }
+    ]
+}

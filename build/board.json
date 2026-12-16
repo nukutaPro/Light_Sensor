@@ -1,0 +1,774 @@
+{
+ "schema_version": 1,
+ "units": "mm",
+ "frame": "origin = outline bbox bottom-left; X right, Y up (top view); Z=0 board back face, Z=thickness front face; mm; rotation deg CCW from top. board.step uses the same frame.",
+ "source": {
+  "pcb": "ecad/Light_Sensor_v3.kicad_pcb",
+  "kicad": "10.0.8",
+  "kicad_origin_mm": [
+   87.5,
+   115.2475
+  ],
+  "git": "light-sensor/v3-revC-1-g7095645-dirty",
+  "generated": "2026-12-10T12:26:35"
+ },
+ "thickness": 1.6,
+ "bbox": {
+  "xmin": 0.0,
+  "ymin": 0.0,
+  "xmax": 25.0,
+  "ymax": 34.2475,
+  "source": "outline"
+ },
+ "outlines": [
+  {
+   "outer": [
+    [
+     24.0983,
+     34.2451
+    ],
+    [
+     24.291,
+     34.2068
+    ],
+    [
+     24.4725,
+     34.1316
+    ],
+    [
+     24.6359,
+     34.0224
+    ],
+    [
+     24.7749,
+     33.8835
+    ],
+    [
+     24.8841,
+     33.7201
+    ],
+    [
+     24.9593,
+     33.5385
+    ],
+    [
+     24.9976,
+     33.3458
+    ],
+    [
+     25.0,
+     33.2475
+    ],
+    [
+     25.0,
+     12.4975
+    ],
+    [
+     24.9975,
+     12.1469
+    ],
+    [
+     24.9582,
+     11.4467
+    ],
+    [
+     24.8797,
+     10.7498
+    ],
+    [
+     24.7622,
+     10.0584
+    ],
+    [
+     24.6062,
+     9.3747
+    ],
+    [
+     24.412,
+     8.7008
+    ],
+    [
+     24.1804,
+     8.0389
+    ],
+    [
+     23.912,
+     7.391
+    ],
+    [
+     23.6078,
+     6.7591
+    ],
+    [
+     23.2685,
+     6.1453
+    ],
+    [
+     22.8954,
+     5.5515
+    ],
+    [
+     22.4896,
+     4.9796
+    ],
+    [
+     22.0523,
+     4.4313
+    ],
+    [
+     21.585,
+     3.9084
+    ],
+    [
+     21.0892,
+     3.4125
+    ],
+    [
+     20.5662,
+     2.9452
+    ],
+    [
+     20.0179,
+     2.5079
+    ],
+    [
+     19.446,
+     2.1021
+    ],
+    [
+     18.8522,
+     1.729
+    ],
+    [
+     18.2384,
+     1.3898
+    ],
+    [
+     17.6066,
+     1.0855
+    ],
+    [
+     16.9586,
+     0.8171
+    ],
+    [
+     16.2967,
+     0.5855
+    ],
+    [
+     15.6228,
+     0.3914
+    ],
+    [
+     14.9391,
+     0.2353
+    ],
+    [
+     14.2477,
+     0.1178
+    ],
+    [
+     13.5508,
+     0.0393
+    ],
+    [
+     12.8506,
+     0.0
+    ],
+    [
+     12.1494,
+     0.0
+    ],
+    [
+     11.4492,
+     0.0393
+    ],
+    [
+     10.7523,
+     0.1178
+    ],
+    [
+     10.0609,
+     0.2353
+    ],
+    [
+     9.3772,
+     0.3914
+    ],
+    [
+     8.7033,
+     0.5855
+    ],
+    [
+     8.0414,
+     0.8171
+    ],
+    [
+     7.3934,
+     1.0855
+    ],
+    [
+     6.7616,
+     1.3898
+    ],
+    [
+     6.1478,
+     1.729
+    ],
+    [
+     5.554,
+     2.1021
+    ],
+    [
+     4.9821,
+     2.5079
+    ],
+    [
+     4.4338,
+     2.9452
+    ],
+    [
+     3.9108,
+     3.4125
+    ],
+    [
+     3.415,
+     3.9084
+    ],
+    [
+     2.9477,
+     4.4313
+    ],
+    [
+     2.5104,
+     4.9796
+    ],
+    [
+     2.1046,
+     5.5515
+    ],
+    [
+     1.7315,
+     6.1453
+    ],
+    [
+     1.3922,
+     6.7591
+    ],
+    [
+     1.088,
+     7.391
+    ],
+    [
+     0.8196,
+     8.0389
+    ],
+    [
+     0.588,
+     8.7008
+    ],
+    [
+     0.3938,
+     9.3747
+    ],
+    [
+     0.2378,
+     10.0584
+    ],
+    [
+     0.1203,
+     10.7498
+    ],
+    [
+     0.0418,
+     11.4467
+    ],
+    [
+     0.0025,
+     12.1469
+    ],
+    [
+     0.0,
+     12.4975
+    ],
+    [
+     0.0,
+     33.2475
+    ],
+    [
+     0.0024,
+     33.3458
+    ],
+    [
+     0.0407,
+     33.5385
+    ],
+    [
+     0.1159,
+     33.7201
+    ],
+    [
+     0.2251,
+     33.8835
+    ],
+    [
+     0.3641,
+     34.0224
+    ],
+    [
+     0.5275,
+     34.1316
+    ],
+    [
+     0.709,
+     34.2068
+    ],
+    [
+     0.9017,
+     34.2451
+    ],
+    [
+     1.0,
+     34.2475
+    ],
+    [
+     24.0,
+     34.2475
+    ]
+   ],
+   "holes": []
+  }
+ ],
+ "mounting_holes": [],
+ "components": [
+  {
+   "ref": "U1",
+   "value": "MGM240SA22VNA2",
+   "footprint": "LS3:MGM240S_SiP_7x7mm",
+   "kind": "other",
+   "x": 3.9,
+   "y": 28.9475,
+   "rotation": 0.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 0.105,
+    "ymin": 25.1525,
+    "xmax": 7.695,
+    "ymax": 32.7425,
+    "source": "courtyard"
+   },
+   "height": 1.191,
+   "height_source": "model",
+   "body": {
+    "xmin": 0.4,
+    "ymin": 25.448,
+    "xmax": 7.4,
+    "ymax": 32.448,
+    "source": ""
+   },
+   "edge": "left",
+   "edge_distance": 0.105,
+   "dnp": false
+  },
+  {
+   "ref": "R4",
+   "value": "0R",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "kind": "other",
+   "x": 4.5,
+   "y": 33.1975,
+   "rotation": 180.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 3.525,
+    "ymin": 32.6825,
+    "xmax": 5.475,
+    "ymax": 33.7125,
+    "source": "courtyard"
+   },
+   "height": 0.351,
+   "height_source": "model",
+   "body": {
+    "xmin": 4.0,
+    "ymin": 32.947,
+    "xmax": 5.0,
+    "ymax": 33.447,
+    "source": ""
+   },
+   "edge": "top",
+   "edge_distance": 0.535,
+   "dnp": false
+  },
+  {
+   "ref": "C4",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "kind": "other",
+   "x": 13.0,
+   "y": 25.2975,
+   "rotation": 0.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 12.045,
+    "ymin": 24.7925,
+    "xmax": 13.955,
+    "ymax": 25.8025,
+    "source": "courtyard"
+   },
+   "height": 0.501,
+   "height_source": "model",
+   "body": {
+    "xmin": 12.5,
+    "ymin": 25.047,
+    "xmax": 13.5,
+    "ymax": 25.547,
+    "source": ""
+   },
+   "edge": "none",
+   "edge_distance": 8.445,
+   "dnp": false
+  },
+  {
+   "ref": "R1",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "kind": "other",
+   "x": 16.1,
+   "y": 26.7475,
+   "rotation": 0.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 15.125,
+    "ymin": 26.2325,
+    "xmax": 17.075,
+    "ymax": 27.2625,
+    "source": "courtyard"
+   },
+   "height": 0.351,
+   "height_source": "model",
+   "body": {
+    "xmin": 15.6,
+    "ymin": 26.497,
+    "xmax": 16.6,
+    "ymax": 26.997,
+    "source": ""
+   },
+   "edge": "none",
+   "edge_distance": 6.985,
+   "dnp": false
+  },
+  {
+   "ref": "R5",
+   "value": "470",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "kind": "other",
+   "x": 20.2,
+   "y": 32.5475,
+   "rotation": 0.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 19.225,
+    "ymin": 32.0325,
+    "xmax": 21.175,
+    "ymax": 33.0625,
+    "source": "courtyard"
+   },
+   "height": 0.351,
+   "height_source": "model",
+   "body": {
+    "xmin": 19.7,
+    "ymin": 32.297,
+    "xmax": 20.7,
+    "ymax": 32.797,
+    "source": ""
+   },
+   "edge": "none",
+   "edge_distance": 1.185,
+   "dnp": false
+  },
+  {
+   "ref": "U2",
+   "value": "OPT3004DTSR",
+   "footprint": "LS3:TI_DTS0008A_SOT-5X3-8",
+   "kind": "sensor",
+   "x": 15.8,
+   "y": 24.9475,
+   "rotation": 0.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 14.285,
+    "ymin": 23.7025,
+    "xmax": 17.315,
+    "ymax": 26.1925,
+    "source": "courtyard"
+   },
+   "height": 0.591,
+   "height_source": "model",
+   "body": {
+    "xmin": 14.85,
+    "ymin": 23.898,
+    "xmax": 16.75,
+    "ymax": 25.998,
+    "source": ""
+   },
+   "edge": "none",
+   "edge_distance": 7.685,
+   "dnp": false
+  },
+  {
+   "ref": "J1",
+   "value": "TC2030-NL SWD",
+   "footprint": "Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical",
+   "kind": "connector",
+   "x": 15.55,
+   "y": 31.6475,
+   "rotation": 0.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 12.005,
+    "ymin": 29.6025,
+    "xmax": 19.095,
+    "ymax": 33.6925,
+    "source": "courtyard"
+   },
+   "height": null,
+   "height_source": "none",
+   "body": null,
+   "edge": "top",
+   "edge_distance": 0.555,
+   "dnp": false
+  },
+  {
+   "ref": "BT1",
+   "value": "CR2032",
+   "footprint": "Battery:BatteryHolder_Keystone_3034_1x20mm",
+   "kind": "battery",
+   "x": 12.5,
+   "y": 12.4975,
+   "rotation": 0.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 0.585,
+    "ymin": 1.9537,
+    "xmax": 24.415,
+    "ymax": 23.0381,
+    "source": "courtyard"
+   },
+   "height": 4.001,
+   "height_source": "model",
+   "body": {
+    "xmin": 0.88,
+    "ymin": 3.846,
+    "xmax": 24.12,
+    "ymax": 20.259,
+    "source": ""
+   },
+   "edge": "left",
+   "edge_distance": 0.585,
+   "dnp": false
+  },
+  {
+   "ref": "C1",
+   "value": "22uF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "kind": "other",
+   "x": 5.9,
+   "y": 24.0475,
+   "rotation": 0.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 4.375,
+    "ymin": 23.2725,
+    "xmax": 7.425,
+    "ymax": 24.8225,
+    "source": "courtyard"
+   },
+   "height": 0.801,
+   "height_source": "model",
+   "body": {
+    "xmin": 5.1,
+    "ymin": 23.647,
+    "xmax": 6.7,
+    "ymax": 24.448,
+    "source": ""
+   },
+   "edge": "none",
+   "edge_distance": 4.375,
+   "dnp": false
+  },
+  {
+   "ref": "R2",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "kind": "other",
+   "x": 16.1,
+   "y": 28.9475,
+   "rotation": 0.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 15.125,
+    "ymin": 28.4325,
+    "xmax": 17.075,
+    "ymax": 29.4625,
+    "source": "courtyard"
+   },
+   "height": 0.351,
+   "height_source": "model",
+   "body": {
+    "xmin": 15.6,
+    "ymin": 28.698,
+    "xmax": 16.6,
+    "ymax": 29.198,
+    "source": ""
+   },
+   "edge": "none",
+   "edge_distance": 4.785,
+   "dnp": false
+  },
+  {
+   "ref": "C3",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "kind": "other",
+   "x": 3.1,
+   "y": 24.1475,
+   "rotation": 0.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 2.145,
+    "ymin": 23.6425,
+    "xmax": 4.055,
+    "ymax": 24.6525,
+    "source": "courtyard"
+   },
+   "height": 0.501,
+   "height_source": "model",
+   "body": {
+    "xmin": 2.6,
+    "ymin": 23.898,
+    "xmax": 3.6,
+    "ymax": 24.398,
+    "source": ""
+   },
+   "edge": "none",
+   "edge_distance": 2.145,
+   "dnp": false
+  },
+  {
+   "ref": "SW1",
+   "value": "PAIR",
+   "footprint": "LS3:SW_Alps_SKRPACE010",
+   "kind": "switch",
+   "x": 21.8,
+   "y": 25.8475,
+   "rotation": 0.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 18.905,
+    "ymin": 23.9525,
+    "xmax": 24.695,
+    "ymax": 27.7425,
+    "source": "courtyard"
+   },
+   "height": 2.501,
+   "height_source": "model",
+   "body": {
+    "xmin": 19.451,
+    "ymin": 24.247,
+    "xmax": 24.149,
+    "ymax": 27.449,
+    "source": ""
+   },
+   "edge": "right",
+   "edge_distance": 0.305,
+   "dnp": false
+  },
+  {
+   "ref": "C2",
+   "value": "22uF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "kind": "other",
+   "x": 9.4,
+   "y": 24.0475,
+   "rotation": 0.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 7.875,
+    "ymin": 23.2725,
+    "xmax": 10.925,
+    "ymax": 24.8225,
+    "source": "courtyard"
+   },
+   "height": 0.801,
+   "height_source": "model",
+   "body": {
+    "xmin": 8.6,
+    "ymin": 23.647,
+    "xmax": 10.2,
+    "ymax": 24.448,
+    "source": ""
+   },
+   "edge": "none",
+   "edge_distance": 7.875,
+   "dnp": false
+  },
+  {
+   "ref": "R3",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "kind": "other",
+   "x": 16.1,
+   "y": 27.8475,
+   "rotation": 0.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 15.125,
+    "ymin": 27.3325,
+    "xmax": 17.075,
+    "ymax": 28.3625,
+    "source": "courtyard"
+   },
+   "height": 0.351,
+   "height_source": "model",
+   "body": {
+    "xmin": 15.6,
+    "ymin": 27.598,
+    "xmax": 16.6,
+    "ymax": 28.098,
+    "source": ""
+   },
+   "edge": "none",
+   "edge_distance": 5.885,
+   "dnp": false
+  },
+  {
+   "ref": "D1",
+   "value": "red",
+   "footprint": "LED_SMD:LED_0603_1608Metric",
+   "kind": "led",
+   "x": 23.2,
+   "y": 32.5475,
+   "rotation": 180.0,
+   "side": "top",
+   "courtyard": {
+    "xmin": 21.675,
+    "ymin": 31.7725,
+    "xmax": 24.725,
+    "ymax": 33.3225,
+    "source": "courtyard"
+   },
+   "height": 1.101,
+   "height_source": "model",
+   "body": {
+    "xmin": 22.4,
+    "ymin": 32.147,
+    "xmax": 24.0,
+    "ymax": 32.948,
+    "source": ""
+   },
+   "edge": "right",
+   "edge_distance": 0.275,
+   "dnp": false
+  }
+ ]
+}
