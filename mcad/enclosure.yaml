@@ -1,0 +1,34 @@
+# Light Sensor v3 rev C: 3D-printed box, v0 for review.
+# Orientation (docs/BOARD.md): all parts are on the front, which faces the monitor screen (R2).
+# So the LID is the screen side: it carries the sensor window and is taped to the glass.
+# The board's back is bare copper/mask and faces the room: it rests on posts in the base.
+name: light-sensor-box
+shell:
+  shape: outline          # follow the board: 25 x 34.25 with the R12.5 round end (R4: as small as possible)
+  clearance: 0.3
+  corner_radius: 0.3
+  wall: 1.8               # 0.85 outer + 0.8 lid skirt + 0.15 gap at the rabbet
+  floor: 1.2
+  lid: 1.2                # screen side; the window goes through it
+  board_z: 1.0            # posts under the bare back
+  top_clearance: 0.3      # lid underside 0.3 mm above the CR2032 holder (4.0 mm): holds the board down
+  lid_fixing: {type: rabbet, lip_height: 1.5, lip_width: 0.8, lip_gap: 0.15}
+standoffs:
+  # plain posts (the board has no mounting holes); away from the antenna corner (U1, top-left)
+  - at: [[12.5, 2.5], [2.5, 16.0], [22.5, 16.0], [22.5, 31.5]]
+    type: post
+    outer_d: 3.0
+cutouts:
+  - {for: U2, face: lid, shape: round, d: 2.5, note: "sensor window onto the screen (R1, R8)"}
+  - {for: SW1, face: lid, shape: round, d: 2.0, note: "pair/reset: press with a pin before sticking it on"}
+  - {for: D1, face: lid, shape: round, d: 1.5, note: "pairing LED visible while the box is off the screen"}
+  # J1 (Tag-Connect SWD pads): no opening, program with the lid off.
+collars:
+  # light shield from the lid down to just above the sensor: only the window's light reaches U2,
+  # not D1's or light leaking in at the lid joint (R8)
+  - {for: U2, clearance: 0.3, wall: 0.8, gap: 0.2}
+keepouts:
+  - {for: U1, margin: 3.0, note: "MGM240S antenna corner: BOARD.md 6 asks to keep the enclosure off it"}
+checks:
+  min_wall: 0.8           # 2 perimeters of a 0.4 mm nozzle
+  cutout_tolerance: 0.2

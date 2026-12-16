@@ -1,0 +1,89 @@
+{
+ "plan": "light-sensor-box",
+ "board_source": {
+  "pcb": "ecad/Light_Sensor_v3.kicad_pcb",
+  "kicad": "10.0.8",
+  "kicad_origin_mm": [
+   87.5,
+   115.2475
+  ],
+  "git": "light-sensor/v3-revC-1-g7095645-dirty",
+  "generated": "2026-12-10T12:26:35"
+ },
+ "levels": {
+  "t": 1.6,
+  "floor_bottom": -2.2,
+  "floor_top": -1.0,
+  "top": 5.901,
+  "lid_top": 7.101
+ },
+ "cutouts": [
+  {
+   "label": "U2",
+   "face": "lid",
+   "center": [
+    15.8,
+    24.948
+   ],
+   "size": [
+    2.5,
+    2.5
+   ],
+   "shape": "round",
+   "part_extent": [
+    14.85,
+    16.75,
+    23.898,
+    25.998
+   ],
+   "warnings": []
+  },
+  {
+   "label": "SW1",
+   "face": "lid",
+   "center": [
+    21.8,
+    25.848
+   ],
+   "size": [
+    2.0,
+    2.0
+   ],
+   "shape": "round",
+   "part_extent": [
+    19.451,
+    24.149,
+    24.247,
+    27.449
+   ],
+   "warnings": []
+  },
+  {
+   "label": "D1",
+   "face": "lid",
+   "center": [
+    23.2,
+    32.5475
+   ],
+   "size": [
+    1.5,
+    1.5
+   ],
+   "shape": "round",
+   "part_extent": [
+    22.4,
+    24.0,
+    32.147,
+    32.948
+   ],
+   "warnings": []
+  }
+ ],
+ "collars": [
+  [
+   "U2",
+   2.151
+  ]
+ ],
+ "warnings": []
+}
