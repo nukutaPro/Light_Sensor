@@ -1,65 +1,52 @@
 # RyTech Light Sensor
 
-A compact, coin-cell-powered Zigbee ambient light sensor designed by RyTech Innovation.
+A compact, battery-powered Zigbee light sensor designed to detect when the **Comelit 6721W** indoor monitor lights up during a doorbell call. The goal is to trigger a silent smart-home notification while the monitor is muted.
 
-The project combines PCB engineering, low-power wireless sensing, and mechanical enclosure design.
+The sensor is mounted over the screen. A window and light shield in the enclosure are designed to limit interference from room light and the onboard status LED.
+
+![Enclosure and PCB exploded view](build/renders/exploded_iso.png)
 
 ## Hardware
 
 | Component | Purpose |
 | --- | --- |
-| Silicon Labs MGM240S | Zigbee wireless communication |
-| Texas Instruments OPT3004 | Ambient light measurement |
+| Silicon Labs MGM240S | Zigbee radio and microcontroller |
+| TI OPT3004 | Ambient light measurement and interrupt output |
 | CR2032 | Battery power |
-| Red status LED | Visual indication |
-| SWD programming pads | Programming and debugging |
+| SW1 and red LED | Pairing and status indication |
+| J1, Tag-Connect TC2030-NL | SWD programming and debugging pads |
 
-## Design Features
+Revision C uses a **25 × 34.2 mm, four-layer PCB**. All components are on the front side. The two inner layers are ground planes. The board runs directly from the coin cell.
 
-- Four-layer PCB designed in KiCad
-- Compact coin-cell-powered architecture
-- Zigbee connectivity
-- Ambient light sensing
-- SWD programming interface
-- Custom enclosure with optical isolation
+![Rev C PCB render](docs/images/v3/v3_3d_iso_front.png)
 
-## Optical Design
+## Design and verification
 
-The enclosure lid includes a raised shroud around the light sensor.
+The design targets a notification within 1–2 seconds and at least one month of battery life. Screen detection, radio range, latency and battery life still need verification on the assembled device.
 
-Its purpose is to reduce interference from the onboard status LED while maintaining the sensor's view of ambient light.
+The recorded KiCad DRC report lists **0 errors, 0 unconnected items and 2 warnings**. Electrical simulations cover supply behavior during radio bursts, I²C timing and LED current. Their results depend on the modeled battery and component values.
 
-## Project Status
+See [board notes](docs/BOARD.md), [simulation results](docs/SIMULATION.md) and [firmware settings](docs/FIRMWARE.md) for details.
 
-**Revision:** v3.0C
+## Repository guide
 
-The PCB and enclosure design are documented. Hardware verification remains in progress.
+| Path | Contents |
+| --- | --- |
+| [ecad/](ecad/) | KiCad project, schematic, PCB, custom libraries and Gerbers |
+| [mcad/](mcad/) | Enclosure configuration |
+| [build/](build/) | Board and enclosure STEP models, STL files and renders |
+| [docs/](docs/) | Requirements, BOM, design notes, programming and manufacturing guidance |
+| [docs/reports/](docs/reports/) | Recorded ERC and DRC reports |
 
-## Getting Started
+## Getting started
 
-1. Open the KiCad project.
-2. Review the schematic, PCB layout, and BOM.
-3. Assemble the PCB.
-4. Connect a compatible SWD debugger.
-5. Program the module with suitable firmware.
-6. Verify power consumption and Zigbee communication.
+1. Open [Light_Sensor_v3.kicad_pro](ecad/Light_Sensor_v3.kicad_pro) in KiCad.
+2. Review the [BOM](docs/BOM.md) and [ordering notes](docs/ORDER.md) before manufacturing.
+3. Program the board via SWD following [PROGRAMMING.md](docs/PROGRAMMING.md). The repository documents firmware settings; a ready-to-flash application is not included.
+4. Pair with a Zigbee coordinator and test screen detection in daylight and at night before mounting.
 
-## Verification Checklist
+**Battery safety** — Remove the CR2032 before applying external power to VBAT. Do not charge the coin cell.
 
-- [ ] Verify SWD programming
-- [ ] Verify Zigbee pairing
-- [ ] Confirm ambient light readings
-- [ ] Measure active and sleep current
-- [ ] Measure LED interference
-- [ ] Verify enclosure optical isolation
-- [ ] Test sensor response at different angles
+## Project
 
-## Engineering Focus
-
-This project focused on getting expirince working with zigbee programing and smart home applications.
-
-## Author
-
-**RyTech Innovation**
-
-[Website](https://www.rytech-innovation.com/)
+Designed by [RyTech Innovation](https://www.rytech-innovation.com/).
