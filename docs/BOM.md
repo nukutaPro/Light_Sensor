@@ -1,9 +1,6 @@
 # Light Sensor v3 rev C: bill of materials and order cost
 
-> Draft for comparison, **not an order**. Prices were checked on 2026-12-10 and change daily.
-> Before ordering, confirm them in JLCPCB's quote tool.
-> The machine-readable list is `bom/v3_bom.csv`.
-> **For the order you asked for (5 PCBs, 2 assembled), see [ORDER.md](ORDER.md): about $75–120 delivered.**
+Use the table below for fitted quantities. The [LCSC shopping list](lcsc_cart_order.csv) includes spares and supplier minimums. See [ordering and assembly](ORDER.md) for a one-board build. Prices and stock are a snapshot from 10 December 2026.
 
 ## 1. BOM (one board)
 
@@ -28,18 +25,15 @@ Sources:
 | R4 | 1 | 0 Ω 0402 | UNI-ROYAL 0402WGF0000TCE | [C17168](https://www.lcsc.com/product-detail/C17168.html) | Basic (not verified) | 0.0012 | 0.0012 | 0.001 | 1.2 M |
 | R5 | 1 | 470 Ω 1 % 0402 | UNI-ROYAL 0402WGF4700TCE | [C25117](https://www.lcsc.com/product-detail/C25117.html) | Basic | 0.0009 | 0.0009 | 0.001 | 0.9 M |
 | J1 | — | TC2030-NL SWD pads | — | — | not fitted | 0 | 0 | 0 | — |
-| | **15 parts, 11 lines** | | | | | | | **$16.26** (@10), $16.79 (@5) | |
+| | **14 parts, 11 lines** | | | | | | | **$16.26** (@10), $16.79 (@5) | |
 
 \* assumed. The module is **93 %** of the parts cost. All the passives together cost 6 cents.
 
 **Notes:**
-- U1 has only 2 in stock at LCSC. For 5 or 10 boards, JLCPCB must buy it through its "global
-  sourcing" (from DigiKey/Mouser). That adds a sourcing fee and about a week. DigiKey showed about
-  $10.71 at qty 1 (from a search summary, not verified), which could make it cheaper than LCSC.
-- BT1: LCSC's data returned no product for C5199422 today, but the page still exists. The same part
+- Check U1 availability before ordering the PCB. Only two modules were listed at the time of the estimate.
+- BT1 uses Keystone 3034. The equivalent packaging
   on a reel is **3034TR, [C5213768](https://lcsc.com/product-detail/Battery-Connectors_Keystone-3034TR_C5213768.html)**.
-  I suggest changing the schematic's LCSC field to it (it hasn't been done). If neither is in stock,
-  JLC's global sourcing can buy it from DigiKey (36-3034-ND, $0.68, it was on backorder).
+  Confirm the manufacturer part number and footprint before accepting a substitution.
 
 ## 2. Order cost: JLCPCB, PCB + Economic PCBA, rev C
 
@@ -87,4 +81,4 @@ no panel.
 - SWD probe: J-Link EDU Mini or Silicon Labs Simplicity Link Debugger.
 - Cable: Tag-Connect TC2030-CTX-NL.
 
-Their prices weren't checked here. You buy them once and they're not in the totals above.
+Programming tools are excluded from the cost estimates.

@@ -42,8 +42,10 @@ See [board notes](docs/BOARD.md), [simulation results](docs/SIMULATION.md) and [
 
 1. Open [Light_Sensor_v3.kicad_pro](ecad/Light_Sensor_v3.kicad_pro) in KiCad.
 2. Review the [BOM](docs/BOM.md) and [ordering notes](docs/ORDER.md) before manufacturing.
-3. Program the board via SWD following [PROGRAMMING.md](docs/PROGRAMMING.md). The repository documents firmware settings; a ready-to-flash application is not included.
-4. Pair with a Zigbee coordinator and test screen detection in daylight and at night before mounting.
+3. Assemble the front side and check for shorts using the [build checklist](docs/checklist.txt).
+4. Build a Zigbee application using the [firmware requirements](docs/FIRMWARE.md). This repository contains the hardware design only. You'll need to implement screen detection, pairing and reporting.
+5. [Flash the board over SWD](docs/PROGRAMMING.md) and pair it before mounting. The button and programming pads face the screen.
+6. Test the sensor in its enclosure by day and at night. Check that the [detection and battery targets](docs/REQUIREMENTS.md) hold at the intended mounting position.
 
 **Battery safety** — Remove the CR2032 before applying external power to VBAT. Do not charge the coin cell.
 

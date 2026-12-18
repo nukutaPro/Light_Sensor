@@ -1,17 +1,8 @@
 # Light Sensor v3: board design notes
 
-Engineering notes for `Light_Sensor_v3.kicad_pcb`: what was decided, why, and where the number comes
-from. Read it top to bottom once. After that, use the table of contents to look things up.
+Rev C puts all components on the screen side of a 25 × 34.2 mm four-layer board. This keeps assembly to one side and leaves the back clear. Pair the device before mounting it.
 
-> **Status:** rev C is prepared for a **prototype order** (5 PCBs, 2 assembled): see [ORDER.md](ORDER.md)
-> and `fab/`. Nothing has been ordered.
->
-> **Rev C (2026-12-10), the current board:** single-sided, built for a low price. **Every part is on the
-> front** (the screen side), so JLCPCB can assemble it in one cheap "Economic" pass. A two-sided board
-> must go through "Standard" assembly, which costs about $80 more per order (section 11). Vias are
-> **0.45/0.2 mm**, JLCPCB's standard-price size (9.1). Board **25 × 34.2 mm**. Routed by pcb-router
-> run 8: DRC 0 errors, 0 unconnected. How to program it: [PROGRAMMING.md](PROGRAMMING.md).
-> Rev A/B (two-sided) are described in CHANGES 1–16; their files are kept in `route/`.
+See the [assembly guide](ORDER.md), [programming guide](PROGRAMMING.md) and [revision history](CHANGES.md). Electrical and optical performance still need bench testing.
 
 ## Contents
 
@@ -27,7 +18,7 @@ from. Read it top to bottom once. After that, use the table of contents to look 
 10. [Checks and results](#10-checks-and-results)
 11. [Manufacturing notes (JLCPCB)](#11-manufacturing-notes-jlcpcb)
 12. [Open points and risks](#12-open-points-and-risks)
-13. [Files and how to regenerate](#13-files-and-how-to-regenerate)
+13. [Project files](#13-project-files)
 14. Programming: see [PROGRAMMING.md](PROGRAMMING.md)
 
 ---
@@ -39,15 +30,15 @@ from. Read it top to bottom once. After that, use the table of contents to look 
 | Function | Zigbee sleepy end device that sees when the Comelit 6721W screen lights up |
 | Size | **25.0 × 34.2 mm**, 1.6 mm thick (rev B 25.0 × 31.5; v2.2: 57.2 × 22.85 mm) |
 | Layers | 4: F.Cu signals, In1.Cu GND, In2.Cu GND, B.Cu signals |
-| Revision | **rev C** (2026-12-10): single-sided, standard-price vias, router run 8 (CHANGES 17). Rev B: pull-ups above U2, red LED, run 7 (CHANGES 13–16) |
+| Revision | **rev C** (2026-12-10): single-sided, standard-price vias, router run 8. Rev B: pull-ups above U2, red LED, run 7 |
 | Front side (faces the screen) | **every part**: CR2032 holder BT1, MGM240S U1, sensor U2, caps, pull-ups, button SW1, LED D1, SWD pads J1. The holder keeps the board about 4.5 mm off the glass |
 | Back side (faces the room) | no parts: copper, the GND pour and an "ANTENNA" silkscreen mark |
 | Power | CR2032 straight to everything, no regulator (1.8–3.6 V parts) |
 | Parts | 15 (14 assembled, J1 is bare pads) |
 | Copper | 354.6 mm of track drawn by pcb-router, 71 vias (**0.45/0.2 mm**): 51 by the router + 20 GND stitching vias (v2.2: 393.8 mm, 28 vias) |
-| Status | KiCad DRC **0 errors, 0 unconnected**, 2 harmless warnings. Every net routed |
+| Status | KiCad DRC **0 errors, 0 unconnected**, 2 warnings. Every net routed |
 | Simulated | whole board in ngspice from the routed copper: [SIMULATION.md](SIMULATION.md). Firmware settings that follow from it: [FIRMWARE.md](FIRMWARE.md) |
-| 3D | every part has a model ([13](#13-files-and-how-to-regenerate)). The antenna is inside U1; its corner is marked "ANTENNA" on the back silkscreen ([6](#6-the-antenna-area-mgm240s)) |
+| 3D | every part has a model ([13](#13-project-files)). The antenna is inside U1; its corner is marked "ANTENNA" on the back silkscreen ([6](#6-the-antenna-area-mgm240s)) |
 | Assembly | one side, JLCPCB Economic PCBA: about $22 in fees per order (section 11) |
 
 ![routed layers](images/v3/v3_routed_layers.png)
@@ -126,7 +117,7 @@ Set in `Light_Sensor_v3.kicad_pro`, so KiCad's DRC and pcb-router use the same n
 | copper clearance | 0.15 mm | the MGM240S pads are 0.35 mm at 0.5 mm pitch: **0.15 mm between pads**, so the rule can't be wider. JLCPCB makes 0.09 mm on 4-layer; 0.15 leaves margin |
 | minimum track | 0.15 mm | same reason, plus margin over JLC's 0.09 mm |
 | copper to board edge | 0.3 mm | JLC's minimum for routed (not V-scored) edges is 0.2 mm |
-| via | 0.4 mm pad / 0.2 mm drill | see [section 9](#9-vias) and the full justification in [9.1](#91-why-these-via-sizes-and-clearances) |
+| via | 0.45 mm pad / 0.2 mm drill | see [section 9](#9-vias) and the full justification in [9.1](#91-why-these-via-sizes-and-clearances) |
 | hole to hole | 0.25 mm | JLC minimum |
 
 | net class | nets | track | why |
@@ -160,15 +151,13 @@ changes in use:
 | **C3** 100 nF | (90.6, 91.1), right under U1's supply pins 28/30 | **About 1.5 mm from the pins.** In rev A/B it was 5.7 mm away, because the holder sat right under the module. The extra row fixes that (12.4) |
 | **C1, C2** 22 µF | (93.4, 91.2), (96.9, 91.2) | In the same row below the module, on the path cell → caps → module. The burst current comes from them, not from the cell |
 | **J1** TC2030-NL SWD pads | (103.05, 83.6), right of the antenna area | Its three holes go through the board, so they must stay off the cell's contact pad and out of the antenna cut-out: J1 sits between them |
-| **R2, R3, R1** pull-ups | a column above U2, (103.6, 86.3 / 87.4 / 88.5), VBAT pad (1) on the left | Same idea as rev B: VBAT reaches the pads from the left, and the three signals leave U2's right-hand pins straight up into the pads' right side. No track has to cross another (rev B, CHANGES 13) |
+| **R2, R3, R1** pull-ups | a column above U2, (103.6, 86.3 / 87.4 / 88.5), VBAT pad (1) on the left | Same idea as rev B: VBAT reaches the pads from the left, and the three signals leave U2's right-hand pins straight up into the pads' right side. No track has to cross another |
 | **U2** OPT3004 | (103.3, 90.3) | In the middle of the band, away from the board edge, so a foam ring fits around it. 9 mm from the LED |
 | **C4** 100 nF | (100.5, 89.95), next to U2 pin 1 (VDD) | Decoupling at the pin it serves (TI typical application) |
 | **SW1** button | right (109.3, 89.4) | Room for a finger when the board is not yet mounted. Its courtyard clears the holder's and the board edge |
 | **D1** red LED + **R5** 470 Ω | top-right corner (110.7 / 107.7, 82.7) | As far from U2 as the band allows. D1 is turned 180° so its anode (pad 2) faces R5 |
 
-Clearances checked by KiCad DRC (`drc/v3_revC_place.json`): **0 errors, no courtyard overlaps**.
-Rev B's two-sided placement is kept in `route/base_placed_revA.kicad_pcb` (rev A) and in
-`scripts/make_pcb_revB.py`.
+Clearances checked by KiCad DRC (`reports/drc/v3_revC_place.json`): **0 errors, no courtyard overlaps**.
 
 ## 6. The antenna area (MGM240S)
 
@@ -208,8 +197,7 @@ so the **copper around the corner is part of the antenna**:
 4. **Stitching vias** along the board edge (18) and next to the cut-out diagonal (2) join the four
    ground layers, so the antenna sees one solid ground.
 
-Rev C marks the corner with an **"ANTENNA" outline on the back silkscreen** (`scripts/antenna_marks.py`;
-silkscreen only, no copper). The back is empty and faces the room, so the mark is easy to see. It
+The **ANTENNA** outline on the back silkscreen identifies the corner to keep clear. It
 shows in KiCad's 3D view and on the real board, so nobody puts metal, glue or a screw there. (Rev B
 had it on the front, because its module sat on the back.)
 
@@ -258,10 +246,7 @@ Other datasheet points and how they are met:
 
 ## 8. Routing (pcb-router)
 
-All copper on this board was drawn by **pcb-router** (commit 0abf470). I wrote its configuration,
-ran it, read its report and changed the configuration; I did not draw or move a single track.
-Config: `route/route.json` (runs 1–4), `route/route5.json` (run 5), `route/route6.json` (run 6) and `route/route7.json` (run 7, rev B), `route/route8.json` (run 8, rev C). Logs: `route/run1.log` …
-`run8.log`. Reports: `route/route-out-runN/report.md`.
+The tracks were routed with **pcb-router** (commit 0abf470). The eight trials below show how placement and routing priorities affected connectivity.
 
 ### 8.1 What the router was told
 
@@ -281,16 +266,16 @@ inside a group). `"rf_classes": "(.*_)?RF(_.*)?"` in the config avoids it.
 
 ### 8.2 The eight runs
 
-| run | what I changed | what happened | lesson |
+| run | change | what happened | lesson |
 |---|---|---|---|
-| 1 | first config, GND pours on all 4 layers | 30 → 9 open. 8 were GND pour islands, 1 was VBAT. The router was also trying to join the holder's two + tabs with a track | the footprints said "two pads" where the part has one piece of metal. Fixed with KiCad's `duplicate_pad_numbers_are_jumpers` on BT1 and SW1 (CHANGES 5) |
+| 1 | first config, GND pours on all 4 layers | 30 → 9 open. 8 were GND pour islands, 1 was VBAT. The router was also trying to join the holder's two + tabs with a track | the footprints said "two pads" where the part has one piece of metal. Fixed with KiCad's `duplicate_pad_numbers_are_jumpers` on BT1 and SW1 |
 | 2 | + a stage that drops plane vias first; RF and VBAT 0.3 mm | 9 open: ANT_IN, RF_2G4IO and VBAT could not leave the module at 0.3 mm. **No GND vias at all** | with GND pours on F.Cu and B.Cu, every GND pad already "touches GND", so the router saw no reason to drill to the planes |
-| 3 | outer GND pours removed while routing (added back afterwards by `scripts/add_pours.py`); RF class 0.2 mm; VBAT 0.3 mm with a neck-down in U1 | 14 GND vias placed, 2 open. With the pours back: 1 small B.Cu GND island at U1 pin 48 | pin 48 is the last pad before the antenna diagonal; the keep-out left it a 0.3 mm wedge of copper that signal tracks also used |
+| 3 | outer GND pours removed while routing (added back afterwards); RF class 0.2 mm; VBAT 0.3 mm with a neck-down in U1 | 14 GND vias placed, 2 open. With the pours back: 1 small B.Cu GND island at U1 pin 48 | pin 48 is the last pad before the antenna diagonal; the keep-out left it a 0.3 mm wedge of copper that signal tracks also used |
 | 4 | outer pours 0.15 mm (board minimum); a 1 mm "GND only" band along the diagonal | island gone. **1 open: I2C_SCL** | the sensor end of SCL is closed in by other nets on F.Cu (8.3) |
 | 5 | started from run 4, allowed to rip up the nets around SCL | same: I2C_SCL "enclosed" | not a router problem, a placement one |
-| 6 | (approved by you) full re-route with a first stage for I2C_SCL, I2C_SDA, ALS_INT | **SCL routed**. Now the pull-ups' VBAT side (R1/R2/R3) is walled in by those tracks: 1 open | the pull-up column sits between U2 and every way out, so whichever nets go first close it off (8.3) |
-| 7 | (approved by you) **rev B placement**: pull-ups moved above U2 (section 5); first stage = the three sensor nets + VBAT | **everything routed**. 2 GND pads left open, which the outer pours close: **0 unconnected** | the placement fix was the real fix (rev B) |
-| 8 | (approved by you, up to 3 runs) **rev C**: every part on the front, vias 0.45/0.2 mm, rule areas moved with the module (Fig 7.2 → F.Cu, Fig 7.3 → B.Cu/In1/In2) | **everything routed on the first run**, 2 GND pads closed by the pours: **0 unconnected**. The router's decoupling check: "every cap at its pin" | with the holder on the front, B.Cu is free under the cell. **Kept run 8** |
+| 6 | full re-route with a first stage for I2C_SCL, I2C_SDA, ALS_INT | **SCL routed**. Now the pull-ups' VBAT side (R1/R2/R3) is walled in by those tracks: 1 open | the pull-up column sits between U2 and every way out, so whichever nets go first close it off (8.3) |
+| 7 | **rev B placement**: pull-ups moved above U2 (section 5); first stage = the three sensor nets + VBAT | **everything routed**. 2 GND pads left open, which the outer pours close: **0 unconnected** | the placement fix was the real fix (rev B) |
+| 8 | **rev C**: every part on the front, vias 0.45/0.2 mm, rule areas moved with the module (Fig 7.2 → F.Cu, Fig 7.3 → B.Cu/In1/In2) | **everything routed on the first run**, 2 GND pads closed by the pours: **0 unconnected**. The router's decoupling check: "every cap at its pin" | with the holder on the front, B.Cu is free under the cell. **Kept run 8** |
 
 Router time in total: about 40 minutes on 8 cores. Run 6 first crashed inside pcb-router (an explicit
 `stages` list needs top-level defaults such as `window`); copying them from run 4's compiled config
@@ -299,7 +284,6 @@ fixed it.
 ### 8.3 Why F.Cu around the sensor was so full (rev A/B)
 
 *History: in rev C the holder is on the front, B.Cu under the cell is free, and this problem is gone.*
-
 
 Below y ≈ 91 mm the whole back is the cell holder, and the cell's **negative contact is a
 17.8 mm copper disc on B.Cu**. No track can pass through it. Everything that reaches the sensor
@@ -346,8 +330,7 @@ nothing measurable for signals in the kHz–MHz range.
 
 **Why the GND vias matter.** Each GND via joins all four GND layers at that point. The planes are
 only one ground at 2.4 GHz if they are joined at least every λ/20 to λ/10, i.e. every **3.4 to
-6.9 mm** on this board. The router placed 14, all at pads. So `scripts/stitch_vias.py` (approved by
-you) added 20 more (rev C):
+6.9 mm** on this board. Rev C has 16 ground vias from routing and 20 additional stitching vias.
 
 - **edge ring:** 18 vias 0.9 mm inside the board edge, about every 3 mm. They tie the four planes
   together where the board's edge radiates;
@@ -360,17 +343,9 @@ their router vias already fill it.
 
 ### 9.1 Why these via sizes and clearances
 
-**Rev C uses 0.45/0.2 mm vias**, the smallest via JLCPCB makes at standard price (below). You asked
-for bigger vias where that costs nothing in performance. A via's inductance is set by its drill and
-the board thickness, not by its pad, so 0.45 instead of 0.4 changes nothing electrically (+0.02 pF).
-The 0.6/0.3 alternative is also standard price, but it needs more room next to the module's 0.5 mm
-pitch, and the router would have had a harder time. Not worth it.
+Rev C uses a 0.45 mm pad with a 0.20 mm drill. Increasing the pad from 0.40 mm kept the via in the standard price tier at the time of design. A 0.60 mm pad would leave less routing space near the module’s 0.50 mm pitch.
 
-You may see many DRC errors about via size and clearance in KiCad. They come from
-`Light_Sensor_v3.kicad_pro` falling back to KiCad's **defaults**: 0.5 mm via, 0.3 mm drill, 0.2 mm
-clearance. That happened twice on 2026-12-09, when KiCad, open on the project, saved its own copy
-(CHANGES 15). The board's real rules are in the project file and are restored. With them, DRC is
-0 errors. Close and reopen the project in KiCad to load them.
+If KiCad reports widespread clearance or via errors, reopen the project and check its saved design rules. The default 0.50 mm via and 0.30 mm drill limits exceed the dimensions used on this board.
 
 Every value checked against JLCPCB's published capabilities for multilayer boards
 ([jlcpcb.com/capabilities/pcb-capabilities](https://jlcpcb.com/capabilities/pcb-capabilities), read 2026-12-09):
@@ -395,31 +370,33 @@ The router was given the same numbers as KiCad (`fab` in the route config: track
 
 ## 10. Checks and results
 
+See the [ERC and DRC reports](reports/) for the recorded checks. Intermediate router logs are omitted.
+
 | check | file | result |
 |---|---|---|
-| ERC (schematic) | `erc/v3_erc.json` | 0 violations |
-| DRC after placement | `drc/v3_place.json`, `v3_place2.json` | 0 errors, 26 warnings, 30 → 28 unconnected (no copper yet) |
-| DRC after routing | `drc/v3_routed.json` | 0 errors, 24 warnings (23 silkscreen), 1 unconnected |
-| DRC run 6 | `drc/v3_run6_routed.json` | 0 errors, 25 warnings (23 silkscreen, cleared by `pcb-router silk`), 1 unconnected |
-| DRC run 7 (rev B) | `route/work7/a.json`, `b.json` | after pours: 0 errors, 0 unconnected, 28 warnings (silkscreen); after `pcb-router silk`: 5 warnings |
-| DRC final, rev B | `route/v3_revB_final.kicad_pcb` | 0 errors, 2 warnings, 0 unconnected |
-| DRC rev C placement | `drc/v3_revC_place.json` | 0 errors, no courtyard overlaps, 36 silk warnings (cleared by `pcb-router silk`) |
-| DRC run 8 (rev C) | `route/work8/a.json`, `b.json` | after pours: 0 errors, 0 unconnected; after silk: 5 warnings |
-| **DRC final, rev C** (zones refilled, all severities) | `drc/v3_final.json` | **0 errors, 2 warnings, 0 unconnected**. All 71 vias 0.45/0.2 |
-| schematic parity | `drc/v3_final_parity.json` | 0 missing or extra parts. 26 pads on 11 nets differ by a leading "/" (the schematic's local-label names, see 12.8); 15 empty description/note fields |
+| ERC (schematic) | `reports/erc/v3_erc.json` | 0 violations |
+| DRC after placement | `reports/drc/v3_place.json`, `v3_place2.json` | 0 errors, 26 warnings, 30 → 28 unconnected (no copper yet) |
+| DRC after routing | `reports/drc/v3_routed.json` | 0 errors, 24 warnings (23 silkscreen), 1 unconnected |
+| DRC run 6 | `reports/drc/v3_run6_routed.json` | 0 errors, 25 warnings (23 silkscreen, cleared by `pcb-router silk`), 1 unconnected |
+| DRC run 7 (rev B) | intermediate check | after pours: 0 errors, 0 unconnected, 28 warnings (silkscreen); after `pcb-router silk`: 5 warnings |
+| DRC final, rev B | `../ecad/history/v3_revB_final.kicad_pcb` | 0 errors, 2 warnings, 0 unconnected |
+| DRC rev C placement | `reports/drc/v3_revC_place.json` | 0 errors, no courtyard overlaps, 36 silk warnings (cleared by `pcb-router silk`) |
+| DRC run 8 (rev C) | intermediate check | after pours: 0 errors, 0 unconnected; after silk: 5 warnings |
+| **DRC final, rev C** (zones refilled, all severities) | `reports/drc/v3_final.json` | **0 errors, 2 warnings, 0 unconnected**. All 71 vias 0.45/0.2 |
+| schematic parity | `reports/drc/v3_final_parity.json` | 0 missing or extra parts. 26 pads on 11 nets differ by a leading "/" (the schematic's local-label names, see 12.8); 15 empty description/note fields |
 | pcb-router DFM | `pcb-router dfm` | 0 blockers. 4 assembly risks: no fiducials (top, bottom), full paste on the holder's + tabs (11) |
-| pcb-router layout rules | `route-out-run4/layout.json` | 0 courtyard overlaps, 0 slivers, 0 vias too close to other nets. C3 5.7 mm from U1 pin 30 (limit 3 mm), C1/C2 9.3/10.0 mm (limit 8 mm): 12.4 |
-| copper statistics | `drc/v3_copper_stats.txt` (`scripts/board_stats.py`) | track length per net and layer, vias per net |
-| ERC after the LED change | `erc/v3_erc.json` | 0 violations |
-| **electrical simulation, rev C** | `SIMULATION.md`, `sim/results.json` (rev A/B: `sim/results_revA.json`, `results_revB.json`) | I2C 91–100 ns rise at 400 kHz as routed; supply impedance at U1 at 100 MHz 4 × lower than rev B (C3 closer); radio bursts fine at 0 dBm, brown-out at +10 dBm on a cold, aging cell (firmware F1); red LED 1.0–2.1 mA; about 4 years on a CR2032 |
+| pcb-router layout rules | intermediate check | 0 courtyard overlaps, 0 slivers, 0 vias too close to other nets. C3 5.7 mm from U1 pin 30 (limit 3 mm), C1/C2 9.3/10.0 mm (limit 8 mm): 12.4 |
+| copper statistics | `reports/drc/v3_copper_stats.txt` | track length per net and layer, vias per net |
+| ERC after the LED change | `reports/erc/v3_erc.json` | 0 violations |
+| **electrical simulation, rev C** | `SIMULATION.md`, model results | I2C 91–100 ns rise at 400 kHz as routed; supply impedance at U1 at 100 MHz 4 × lower than rev B (C3 closer); radio bursts fine at 0 dBm, brown-out at +10 dBm on a cold, aging cell (firmware F1); red LED 1.0–2.1 mA; about 4 years on a CR2032 |
 
 The 2 warnings left are `lib_footprint_mismatch` on J1 and BT1: the board's copy of the footprint
 differs from KiCad's library copy (J1: KiCad 10's library entry differs from the one placed; BT1:
-its reference text was moved). Harmless.
+its reference text was moved). Review these differences before updating footprints.
 
 ## 11. Manufacturing notes (JLCPCB)
 
-**This is a draft. No Gerbers have been made and nothing has been ordered.**
+The [fabrication files](../ecad/gerbers/) include plated and non-plated drill files. The cost comparison below uses December 2026 estimates.
 
 - **Stack-up:** JLC04161H-7628, 1.6 mm, 1 oz outer, 0.5 oz inner. Pick that one in the order form,
   or the stated thicknesses in section 3 don't hold.
@@ -462,14 +439,13 @@ its reference text was moved). Harmless.
 ### 12.1 VBAT to the I2C pull-ups (done in rev B)
 
 Rev A left one connection open: VBAT to the pull-ups R1/R2/R3, and in runs 4–5 I2C_SCL instead.
-Without it the I2C bus can't work (SIMULATION.md, rev A). You approved option 1: **the pull-up column
+Without it the I2C bus can't work (SIMULATION.md, rev A). **The pull-up column
 moved above U2** (section 5), then **router run 7**. Everything is routed and DRC shows
 0 unconnected. The simulation of the routed rev B copper gives clean 400 kHz I2C (SIMULATION.md 3.3).
 
 ### 12.2 Ground stitching vias (done)
 
-24 vias added (section 9, CHANGES 11). Not done: a closer row right along the antenna diagonal. The
-LED track lies there on F.Cu and would have to be re-routed.
+Rev C has 18 stitching vias around the perimeter and two along the antenna diagonal (section 9).
 
 ### 12.3 The antenna is at a short edge, near a corner
 
@@ -498,75 +474,35 @@ promptly (or use the non-latched mode).
 
 ### 12.7 Two-sided assembly cost (done: rev C is single-sided)
 
-You chose cost over a room-facing LED and button: rev C is single-sided (section 5, 11). Use it this
-way: pair it with the button, then mount it.
+SW1 and D1 face the monitor to keep assembly single-sided. Pair the board before mounting it.
 
 ### 12.8 Net names "/X" (schematic) versus "X" (board)
 
 The board was generated from the netlist with plain names. If you run KiCad's "Update PCB from
 Schematic", nets such as SWDIO become /SWDIO. Copper stays connected; the RF net-class pattern
-already accepts both (CHANGES 8). `route/route.json` would then need `^/?` in its net regexes.
+already accepts both. External routing configurations may need `^/?` in its net regexes.
 
 ### 12.9 LED D1 (done in rev B)
 
 Rev A's KT-0603G is an emerald-green InGaN LED: Vf 2.6–3.1 V at 5 mA. Through R5 (1 kΩ) from a
-2.4–3.0 V cell it got only 0.05–0.64 mA. Approved and done: **D1 = KT-0603R red (LCSC C2286, basic
+2.4–3.0 V cell it got only 0.05–0.64 mA. **D1 = KT-0603R red (LCSC C2286, basic
 part), R5 = 470 Ω (C25117)**. Same footprints, so only the schematic and the part fields changed.
 Simulated: 2.1 mA at 3.0 V, 1.0 mA at 2.4 V (SIMULATION.md 3.5).
 
-### 12.10 Zigbee TX power on a coin cell (firmware: approved, see FIRMWARE.md)
+### 12.10 Zigbee TX power on a coin cell (firmware: see FIRMWARE.md)
 
 At +10 dBm (23.4 mA) a half-empty, cold CR2032 pulls VDD below the module's 2.2 V DC-DC limit, and a
-near-empty one collapses (SIMULATION.md 3.1). At 0 dBm it stays ≥ 2.44 V. Approved: **TX power
+near-empty one collapses (SIMULATION.md 3.1). At 0 dBm it stays ≥ 2.44 V. **TX power
 0 dBm**, recorded with the other firmware settings in [FIRMWARE.md](FIRMWARE.md) (F1–F6). No board
 change.
 
 ### 12.11 Before a production order
 
 - Silkscreen: reference texts to 1.0 mm and lines to 0.15 mm (9.1).
-- Keep KiCad closed while scripts write the board, or reload before saving (CHANGES 15).
+- Refill zones, run DRC and inspect both drill files in a Gerber viewer.
 
-## 13. Files and how to regenerate
+## 13. Project files
 
-| file | what |
-|---|---|
-| `Light_Sensor_v3.kicad_sch`, `_schematic.pdf` | schematic (`scripts/make_sch.py`) |
-| `lib/LS3.*` | symbols and footprints made from the datasheets (`scripts/make_lib.py`) |
-| `lib/LS3.3dshapes/` | 3D models of U1, U2 (CadQuery, `scripts/make_3d.py`) and SW1 (EasyEDA) |
-| `lib/3dshapes/` | the 5 stock KiCad models the board uses (KiCad isn't installed with its 3D library here). The project variable `KICAD10_3DMODEL_DIR` points to it |
-| `Light_Sensor_v3.kicad_pcb` | **the board, rev C: run 8 + outer pours + silk tidy + 20 stitching vias + antenna mark**. Copy: `route/v3_revC_final.kicad_pcb` (+ `.kicad_pro`). Rev B: `route/v3_revB_final.*` |
-| `PROGRAMMING.md` | how to program the board: what to buy, how to connect, which software |
-| `FIRMWARE.md` | firmware settings the hardware depends on |
-| `route/route.json`, `route5.json` … `route8.json` | pcb-router configs; `route/route-out-run1…4`, `route-out` (run 5), `route-out-run6` … `route-out-run8` their outputs. Rev A boards kept: `route/v3_run4_with3d.kicad_pcb`, `route/v3_revA_final_as_saved_1828.kicad_pcb`; rev A placement: `route/base_placed_revA.kicad_pcb` |
-| `scripts/make_pcb_revB.py`, `apply_rev_b.py`, `antenna_marks.py`, `antenna_figure.py`, `layers_figure.py` | rev B placement and LED fields; the silkscreen antenna mark; the antenna figure |
-| `drc/` | every DRC/ERC result listed in section 10, `stitch_vias.json` |
-| `sim/`, `SIMULATION.md` | ngspice simulation of the whole board |
-| `images/v3/` | placement, routed layers, 3D views (`v3_3d_top.png`, `v3_3d_bottom.png`, `v3_3d_iso_front.png`, `v3_3d_antenna_front.png`, `v3_3d_antenna_back.png`), `v3_antenna.png` |
-| `CHANGES.md` | every change, why, and its DRC result |
-| `COMPARISON.md` | v3 against the hand-made v2.2 |
+Open the [KiCad project](../ecad/Light_Sensor_v3.kicad_pro) to load the board rules and local libraries. The [schematic PDF](Light_Sensor_v3_schematic.pdf) is available for reference.
 
-Rebuild from scratch, in this order:
-
-```sh
-python3 scripts/make_lib.py && python3 scripts/make_sch.py
-~/.venvs/v3-tools/bin/python scripts/make_3d.py                 # U1/U2 STEP models
-kicad-cli sch export netlist -o erc/v3.net Light_Sensor_v3.kicad_sch
-python3 scripts/make_pcb.py          # WARNING: overwrites Light_Sensor_v3.kicad_pcb (placement only, no copper)
-cp Light_Sensor_v3.kicad_pcb route/base_placed.kicad_pcb       # rev C placement (make_pcb.py)
-cd route && pcb-router run route8.json --jobs 8 && cd ..
-python3 scripts/add_pours.py route/route-out-run8/routed.kicad_pcb route/work8/a_pours.kicad_pcb
-cp Light_Sensor_v3.kicad_pro route/work8/a_pours.kicad_pro       # DRC/silk need the project rules next to the board
-pcb-router silk --config route/route8.json route/work8/a_pours.kicad_pcb route/work8/b_silk.kicad_pcb
-cp route/work8/b_silk.kicad_pcb Light_Sensor_v3.kicad_pcb
-python3 scripts/sync_3d.py Light_Sensor_v3.kicad_pcb
-python3 scripts/stitch_vias.py Light_Sensor_v3.kicad_pcb
-python3 scripts/antenna_marks.py Light_Sensor_v3.kicad_pcb
-~/.venvs/v3-tools/bin/python scripts/antenna_figure.py
-~/.venvs/v3-tools/bin/python scripts/layers_figure.py
-kicad-cli pcb drc --refill-zones --save-board --severity-all --format json -o drc/v3_final.json Light_Sensor_v3.kicad_pcb
-# then the simulation: SIMULATION.md section 7
-```
-
-`make_pcb.py`, `stitch_vias.py` and `sim/extract_copper.py` use the system `python3` (KiCad's
-pcbnew module). pcb-router lives in `~/.venvs/pcb-router`; CadQuery, ngspice post-processing and
-plotting in `~/.venvs/v3-tools`.
+Use the [routed PCB](../ecad/Light_Sensor_v3.kicad_pcb) as the starting point for changes. The original generation scripts and router configurations are not included. After editing, regenerate the Gerbers and drill files together. Check the [mechanical models](../build/) against the new board before printing the enclosure.

@@ -1,19 +1,18 @@
 # Light Sensor v3: electrical simulation (ngspice)
 
-What was simulated, how, and what it found. Simulator: **ngspice 42**, run in batch mode. Every
-number below can be regenerated with two commands ([section 7](#7-how-to-re-run)).
+These results come from ngspice 42 batch simulations. The original scripts, plots and raw data are not included. Use the model assumptions below to interpret the estimates and plan bench tests.
 
 > **Short version (rev C board, 2026-12-10; rev B gave the same results within 10 mV / 10 ns)**
 > 1. **I2C and INT work as routed.** Rev B moved the pull-ups and run 7 connected them (BOARD.md
 >    12.1). SCL rises in 102 ns and SDA in 92 ns at 400 kHz, against a 300 ns limit. Rev A, with the
->    open VBAT link, had a dead bus (kept in `sim/results_revA.json`). Rev C, single-sided: SCL 100 ns,
+>    open VBAT link, had a dead bus. Rev C, single-sided: SCL 100 ns,
 >    SDA 91 ns.
 > 2. **A coin cell can't feed +10 dBm transmissions once it is half empty and cold.** VDD falls
 >    below the 2.2 V the module's DC-DC needs, and near the end it collapses (brown-out). At 0 dBm,
->    VDD stays ≥ 2.44 V even then. **Approved: Zigbee TX power 0 dBm** (FIRMWARE.md F1).
-> 3. **The LED is visible now.** Rev B's red KT-0603R with R5 = 470 Ω gets 2.1 mA at 3.0 V and
+>    VDD stays ≥ 2.44 V even then. **Zigbee TX power 0 dBm** (FIRMWARE.md F1).
+> 3. **The red LED draws more current.** Rev B's red KT-0603R with R5 = 470 Ω gets 2.1 mA at 3.0 V and
 >    1.0 mA at 2.4 V. Rev A's green LED got 0.05–0.64 mA.
-> 4. **Battery life is about 4 years**, set almost entirely by the sleep current (4.9 µA). A firmware
+> 4. **Estimated battery life is about 4 years**, set almost entirely by the sleep current (4.9 µA). A firmware
 >    bug that leaves INT latched low cuts that to about 7 months (FIRMWARE.md F2).
 
 ## Contents
@@ -23,14 +22,10 @@ number below can be regenerated with two commands ([section 7](#7-how-to-re-run)
 3. [Results](#3-results)
 4. [What the results mean for the design](#4-what-the-results-mean-for-the-design)
 5. [Limits: what this simulation does not cover](#5-limits-what-this-simulation-does-not-cover)
-6. [Files](#6-files)
-7. [How to re-run](#7-how-to-re-run)
 
 ## 1. Method: the whole board as a netlist
 
-The simulation uses the **routed copper**, not the schematic. `sim/extract_copper.py` reads every
-pad, track segment and via from `Light_Sensor_v3.kicad_pcb` with KiCad's pcbnew. Then
-`sim/make_netlist.py` turns it into `sim/board.cir` (745 elements):
+The 745-element SPICE model was built from the pads, track segments and vias on the routed KiCad board.
 
 | board item | SPICE model | values for this stack-up |
 |---|---|---|
@@ -49,7 +44,7 @@ How the values are computed:
 
 The extractor also checks connectivity electrically. On rev B **every net is in one piece**, the
 same as KiCad DRC (0 unconnected). On rev A, VBAT was cut in two: the pull-up group R1/R2/R3 was
-cut off. The rev A runs bridged it with a labelled 5 mm track (`results_revA.json`).
+cut off. The rev A runs bridged it with a labelled 5 mm track.
 
 ## 2. Part models and where each number comes from
 
@@ -69,11 +64,7 @@ swept or flagged.
 
 ## 3. Results
 
-Raw numbers are in `sim/results.json`; testbenches and ngspice logs are in `sim/out/`.
-
 ### 3.1 Radio burst: VBAT at the module's VDD pin (`tb burst`)
-
-![radio burst](sim/plots/1_radio_burst.png)
 
 Lowest V(U1 pin 28), C1/C2 at their effective 10 µF (22 µF in brackets). Rev B; every value is
 within 10 mV of rev A, since the supply path barely changed:
@@ -89,8 +80,6 @@ within 10 mV of rev A, since the supply path barely changed:
 the brown-out level and the module resets.
 
 ### 3.2 Supply impedance (`tb pdn`)
-
-![supply impedance](sim/plots/2_supply_impedance.png)
 
 |Z| at U1 VDD with the cell's 10 Ω, C1/C2 at 10 µF effective:
 
@@ -112,8 +101,6 @@ C4 keeps |Z| below 0.75 Ω from 100 kHz up to 100 MHz.
 
 ### 3.3 I2C at 400 kHz (`tb i2c`)
 
-![I2C](sim/plots/3_i2c_400k.png)
-
 | board | SCL rise (30→70 %) | SDA rise | low level | verdict (fast mode: rise ≤ 300 ns) |
 |---|---|---|---|---|
 | **rev C, as routed** (R1/R2 10 kΩ) | **100 ns** | **91 ns** | 0.015 V / 0.031 V | passes, 3 × margin |
@@ -132,8 +119,6 @@ Bus capacitance is about 10 pF (pins 8 pF + 1.7–1.8 pF of track), far below th
 | rev B + MCU pull-up also on | 68 µA | 10 mV | 0.27 µs |
 
 ### 3.5 LED current (`tb led`)
-
-![LED](sim/plots/5_led.png)
 
 | LED | cell 3.0 V | 2.7 V | 2.4 V |
 |---|---|---|---|
@@ -166,7 +151,7 @@ The radio adds less than 1 % to the average: **sleep current is everything.** Th
 | # | finding | action | needs |
 |---|---|---|---|
 | S1 | Pull-ups unpowered on the rev A board | **done (rev B):** pull-ups moved above U2, router run 7 (BOARD.md 12.1). I2C and INT verified on the routed copper (3.3, 3.4) | — |
-| S2 | +10 dBm browns out a half-empty, cold cell (3.1) | **approved:** firmware TX power 0 dBm (FIRMWARE.md F1). Board unchanged | firmware |
+| S2 | +10 dBm browns out a half-empty, cold cell (3.1) | firmware TX power 0 dBm (FIRMWARE.md F1). Board unchanged | firmware |
 | S3 | LED too dim (3.5) | **done (rev B):** D1 = KT-0603R red, R5 = 470 Ω | — |
 | S4 | INT latched costs 30 µA (3.4, 3.6) | firmware: OPT3004 latch bit L = 0 (FIRMWARE.md F2) | firmware |
 | S5 | Supply impedance (3.2) | none: C1/C2/C3/C4 do their job, and the layout adds no resonance below 10 MHz | — |
@@ -189,26 +174,6 @@ The radio adds less than 1 % to the average: **sleep current is everything.** Th
   would raise the I2C rise times about 1.8 × (to about 170 ns), still within the 300 ns limit.
 - Firmware timing (radio events) is modelled from 802.15.4 frame lengths, not measured.
 
-## 6. Files
+## Bench checks
 
-| file | what |
-|---|---|
-| `sim/extract_copper.py` | pads, segments, vias from the board (system python3, pcbnew) → `sim/copper.json` |
-| `sim/make_netlist.py` | copper → `sim/board.cir` (as routed); `*_extract.json`: per-net length, R, C, connectivity. `sim/board_bridged.cir` is a copy of `board.cir` for rev B (it was rev A's board with the open link bridged) |
-| `sim/results_revA.json`, `sim/results_revB.json` | rev A and rev B results, kept for comparison |
-| `sim/models.lib` | part models (section 2) |
-| `sim/run_sims.py` | testbenches, ngspice runs, plots, `sim/results.json` |
-| `sim/out/` | generated testbenches (`*.cir`), ngspice logs, waveform data |
-| `sim/plots/` | the plots above |
-
-## 7. How to re-run
-
-```sh
-python3 sim/extract_copper.py Light_Sensor_v3.kicad_pcb sim/copper.json
-python3 sim/make_netlist.py sim/copper.json sim/board.cir
-cp sim/board.cir sim/board_bridged.cir                   # rev B: nothing to bridge
-~/.venvs/v3-tools/bin/python sim/run_sims.py            # all, about 20 s
-~/.venvs/v3-tools/bin/python sim/run_sims.py i2c led    # or some
-```
-
-When the board changes, re-run all of it: the extracted parasitics come from the copper.
+Measure VDD at U1 during transmission and compare the minimum voltage with section 3.1. Record battery condition, temperature and TX power. Check the SCL and SDA rise times at U2, then measure sleep current with INT released and asserted. Record optical tests separately. LED current alone cannot establish visibility or interference.

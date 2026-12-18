@@ -1,7 +1,8 @@
 # Light Sensor v3: firmware requirements from the hardware
 
-The board can't enforce these settings. Each one comes from a simulation result (`SIMULATION.md`) or a
-part choice, and each needs one line in the firmware. Approved on 2026-12-09.
+This repository provides the hardware design and configuration targets. Start with a Zigbee sleepy end device example and implement pairing, OPT3004 threshold handling and screen-on reporting. Configure the coordinator to turn that report into a notification.
+
+The current and battery-life figures below are [model estimates](SIMULATION.md). Verify them on the assembled board before relying on them.
 
 | # | setting | value | why | evidence |
 |---|---|---|---|---|

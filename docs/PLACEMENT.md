@@ -1,11 +1,6 @@
-# Light Sensor v3: placement plan (proposal, waiting for approval)
+# Archived ESP32 placement study
 
-> **Superseded:** this is the rev A placement (two-sided). The current board is rev C, single-sided:
-> see BOARD.md section 5.
-
-Coordinates are KiCad board coordinates in mm (y grows downward). The board is
-x 47.42 to 104.5 and y 137.7 to 160.5. The machine-readable plan is `scripts/placement.json`, applied by
-`scripts/place.py`. It was tried on a scratch copy only. The v3 board itself has **not** been changed yet.
+This drawing explores a rearrangement of the v2.2 board. The Zigbee redesign superseded it. Use the [Rev C placement drawing](BOARD.md#5-placement-part-by-part) for assembly.
 
 ![proposal](images/v3/placement_proposal.png)
 
@@ -34,7 +29,7 @@ Compare with v2.2: `images/v2.2/v2.2_placement.png`.
 
 | part | where | why |
 |---|---|---|
-| **J1** USB-C | **left edge, facing left**, (51.0, 143.1), rot 270. *v2.2: top edge, facing up, 8 mm from the antenna* | The plug and cable leave to the left, about 20 mm from the antenna instead of right next to it (the v2.2 AI review asked to keep the antenna away from the USB connector). The receptacle sits 0.6 mm over the edge as the footprint intends, and nothing on the board is in the plug's way. Its pins end 0.9 mm from U1's + terminal |
+| **J1** USB-C | **left edge, facing left**, (51.0, 143.1), rot 270. *v2.2: top edge, facing up, 8 mm from the antenna* | The plug and cable leave to the left, about 20 mm from the antenna instead of right next to it. The receptacle sits 0.6 mm over the edge as the footprint intends, and nothing on the board is in the plug's way. Its pins end 0.9 mm from U1's + terminal |
 | R2 / R3 (CC1 / CC2 5.1k) | (57.7, 140.2) / (57.7, 146.0), vertical | One above and one below J1's pin row. The gap between them (y 142–144) is left open for D+/D− to leave the connector |
 | TP_5V | (60.2, 146.8) | On VBUS next to the connector |
 
@@ -93,29 +88,4 @@ are not in a line, and two of them are at opposite corners. Each has a 3.6 mm cl
 - Decoupling, centre to centre: C3→IC1 VDD 2.2, C1→IC1 VBAT 2.2, C1→PS1 VIN 2.3, C2→PS1 VOUT 2.2,
   C6→IC3 VDD 2.1 mm (the copper gaps are 1.0 to 1.5 mm).
 - **Silkscreen**: the reference texts still sit where the footprints put them, and some land on pads
-  (v2.2 has 18 such warnings, the trial 24). After placement I will run `pcb-router silk` (it writes a
-  copy with references moved off pads and the edge) and apply that copy only if its DRC is not worse.
-
-## Decisions I need from you
-
-1. **J1 moves to the left edge** (cable to the left, away from the antenna). This changes the enclosure.
-   The alternative is to keep it at the top edge as in v2.2, with everything else as above.
-2. **U1 treated as the fixed "mounting holes"** (locked).
-3. **Power track widths.** The project has only the `Default` net class (0.2 mm). In v2.2 the power
-   tracks were widened by hand (0.3 / 0.5 mm). pcb-router takes widths from the project's net classes,
-   so I propose adding to the v3 `.kicad_pro` a **`Power` class: track 0.5 mm, clearance 0.2 mm,
-   via 0.6/0.3, for `+5V`, `/VBAT`, `GND`, `+3.3V`**. The charge current is 500 mA with R_PROG = 2 kΩ.
-   Plus a `USB` class for `/D+` `/D-`: 0.2 mm, pair gap 0.25, routed as a pair. This changes only the v3
-   project file. Is it OK?
-
-## Found in the schematic and datasheets (not changed, for your review)
-
-- **C1 = 1 µF on VBAT**: the MCP73831 datasheet (§3.2) asks for "a minimum of 4.7 µF to ensure loop
-  stability when the battery is disconnected". C1 is also the LDO input cap.
-- **PS1 (MIC5365) EN pin 3 is not connected** (net `unconnected-(PS1-EN-Pad3)`, same in v2.2). For this
-  family the EN pin usually must not float. I could not download the MIC5365 datasheet (Microchip
-  refused), so **please check it**: if so, tie EN to VIN.
-- **I2C pull-ups R6/R8 = 10 kΩ**: the VEML7700 datasheet proposes 2.2 k to 4.7 kΩ.
-- **No local cap at the ESP32 3V3 pin 1.** It is fed from the In2 plane, and the nearest caps are C2 at the
-  LDO (about 13 mm away) and C6 at the sensor. A 10 µF + 100 nF at pin 1 is common practice. There is
-  room at about (64.2, 146) if you add one to the schematic.
+  (18 warnings on v2.2 and 24 in the trial). The study ended before silkscreen cleanup.

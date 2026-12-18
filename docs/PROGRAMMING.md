@@ -1,12 +1,8 @@
 # Light Sensor v3: how to program it
 
-**Short answer:** yes, you need two things that are not on the board:
+Rev C has six SWD pads at J1. Sections 1–5 cover a supported probe and Tag-Connect cable. Section 6 describes an experimental Raspberry Pi Pico setup with different power wiring.
 
-1. a **SWD debug probe** that Silicon Labs' tools support, and
-2. a **Tag-Connect TC2030-CTX-NL cable** that presses onto the board's 6 programming pads.
-
-The board has no USB and no connector on purpose (REQUIREMENTS: no connector height, no extra
-size). It has only 6 bare pads, J1. Everything else is free software.
+**Firmware is not included.** Build the application and bootloader for the target before flashing. Remove the CR2032 before supplying external power.
 
 ## 1. What is on the board
 
@@ -73,33 +69,24 @@ Alternatives:
      - EM2 sleep;
      - I2C on PA06/PA07 with the internal pull-ups off;
      - LED on PB00;
-     - button on its pin with the internal pull-up on.
+     - SW1 on PA05 with the internal pull-up enabled and OPT3004 INT on PB01.
 4. Flash from Studio (Run/Debug) or from the command line with Simplicity Commander. Commander can
    also erase the chip, read the module's EUI-64 and write the Zigbee install code. Its user guide
    (UG162) has the exact commands.
-5. Once the bootloader is in, later application updates can go over the air through your Zigbee
-   coordinator (Zigbee OTA). You then only need the cable again if a flash fails.
+5. OTA updates require compatible bootloader, application and coordinator support. Keep SWD accessible for recovery.
 
 ## 5. Order of work for a new board
 
 1. Insert the cell and connect the probe. Commander should report the chip (MGM240S, EFR32MG24) and
    about 3 V on VTref. If it does not, check the cell and the plug's orientation.
 2. Flash the bootloader, then the application.
-3. Pair: press SW1 and watch D1 blink, while the coordinator is in join mode.
+3. Enable joining on the coordinator and use the pairing procedure implemented in the application. Confirm that reports arrive.
 4. Only now stick it on the screen with the foam ring (BOARD.md 5, 12.5). In rev C the button and the
    LED face the screen.
 
-## 6. With a Raspberry Pi Pico instead of a J-Link (your setup)
+## 6. Raspberry Pi Pico as an SWD probe
 
-Added 2026-12-10. You have two Picos. One of them becomes a standard CMSIS-DAP debug probe with
-Raspberry Pi's free **debugprobe** firmware. This replaces the J-Link and the Tag-Connect cable.
-
-> **Not yet proven on this chip.**
-> - Every piece is documented: debugprobe on a Pico, pyOCD with CMSIS-DAP probes, pyOCD flashing
->   through a vendor CMSIS pack, and Silicon Labs' EFR32MG24 pack.
-> - I found no report of exactly this combination working on an MGM240S/EFR32MG24.
-> - Fallbacks, in order: OpenOCD with the same Pico (its Series 2 support is patchy), then borrowing
->   a J-Link.
+The Pico can run Raspberry Pi's debugprobe firmware as a CMSIS-DAP probe. This setup has **not been verified on the MGM240S**. Confirm target support before erasing or writing flash.
 
 ### 6.1 Make the probe
 
@@ -110,7 +97,7 @@ Raspberry Pi's free **debugprobe** firmware. This replaces the J-Link and the Ta
 
 ### 6.2 Wiring (cell OUT of the holder)
 
-Solder 6 thin wires (30 AWG wire-wrap works) to J1's pads, or at least the 4 needed ones.
+Connect the four required signals below. Leave nRESET open.
 
 | Pico (probe) | J1 pad | signal |
 |---|---|---|
@@ -124,7 +111,7 @@ Solder 6 thin wires (30 AWG wire-wrap works) to J1's pads, or at least the 4 nee
 **Never connect 3V3 to pad 1 with a cell in the holder.** The Pico would try to charge the CR2032,
 which is a primary cell.
 
-### 6.3 Software (on your Linux PC)
+### 6.3 Linux setup
 
 ```bash
 python3 -m venv ~/.venvs/pyocd && ~/.venvs/pyocd/bin/pip install pyocd
@@ -135,13 +122,12 @@ python3 -m venv ~/.venvs/pyocd && ~/.venvs/pyocd/bin/pip install pyocd
 ~/.venvs/pyocd/bin/pyocd commander -t <part>    # first contact: it should read the chip; type "exit"
 ```
 
-**Which target to use:** the module is MGM240SA22VNA2, with an EFR32MG24 inside (1536 kB flash,
-256 kB RAM). If the pack has no MGM240S entry, use the EFR32MG24 part with the same flash and RAM.
+Confirm that the target definition matches the MGM240SA22VNA2 and its underlying EFR32MG24. Matching memory capacity alone is insufficient. Stop if the target cannot be identified.
 
 ### 6.4 Flash
 
 Build both images in Simplicity Studio (free): the Gecko bootloader and the Zigbee application.
-Studio writes `.hex` (and `.s37`) files. Then:
+Studio writes `.hex` (and `.s37`) files. Replace `<part>` with the verified target name. A chip erase removes existing firmware. Use it only on a blank board or when intentionally replacing its contents.
 
 ```bash
 ~/.venvs/pyocd/bin/pyocd erase -t <part> --chip
@@ -159,4 +145,4 @@ Then disconnect the Pico, insert the cell and pair (section 5).
   ```
   Mainline OpenOCD's Series 2 support is partial.
   [An out-of-tree driver](https://github.com/knieriem/openocd-efm32-series2) exists.
-- **Otherwise borrow a J-Link** for one evening. Simplicity Commander then does it in one command.
+- If the target is unsupported, use a supported J-Link probe with Simplicity Commander.

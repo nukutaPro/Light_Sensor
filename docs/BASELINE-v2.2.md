@@ -1,7 +1,6 @@
 # Baseline: Light Sensor v2.2 (manual layout)
 
-Measured on 2026-12-09 on a **temporary copy** of `/home/nikita/kicad/Light_Sensor_v2.2/`
-(the original was only read). Tools: KiCad 10.0.8 (`kicad-cli`, pcbnew python).
+The original ESP32 layout was measured on 9 December 2026 using KiCad 10.0.8 (kicad-cli and pcbnew). See the [comparison with Rev C](COMPARISON.md).
 
 ## Board
 
